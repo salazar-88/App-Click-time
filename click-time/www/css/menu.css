@@ -1,0 +1,551 @@
+/*body { 
+			margin: 0; 
+      padding-bottom: 60px; /* espacio para la navbar inferior en móviles 
+	  font-family: 'Arial', sans-serif; 
+		} */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+
+/*Menu magic*/
+
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0; 
+    background-color: #f2f2f2;
+    font-family: system-ui, sans-serif;
+  display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+:root{
+	--clr:#222327;
+}
+
+/*Header*/
+
+.nav-container{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  align-items: center;
+  padding: 0 3rem;
+}
+
+.nav-links-container{
+  padding: 16px 0;
+}
+
+.nav-links{
+  list-style: none;
+}
+
+.nav-links > .nav-links-item{
+  display: inline-block;
+  margin: 0 24px;
+  position: relative;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.navigation{
+position: relative;
+    background: #c1cbdd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    /* ❌ elimina ancho fijo */
+    width: auto;  
+    padding: 0 10px; /* un poco de espacio lateral */
+    height: 70px;
+}
+
+.navigation ul {
+	display: flex;
+    justify-content: center; /* centra los elementos */
+    align-items: center;
+    gap: 20px; /* espacio uniforme entre iconos */
+    padding: 0;
+    margin: 0;
+
+    /* ❌ elimina ancho fijo */
+    width: auto;  
+}
+
+.navigation ul li{
+ position: relative;
+    list-style: none;
+    /* ❌ elimina width/height rígidos */
+    flex: 0 1 auto;  
+    height: 70px;
+	z-index: 1;
+}
+
+.navigation ul li a {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	width: 100%;
+	text-align: center;
+	font-weight: 500;
+}
+
+.navigation ul li a .icon{
+	position: relative;
+	display: block;
+	line-height: 75px;
+	font-size: 1.5em;
+	text-align: center;
+	transition: 0.5s;
+	color: var(--clr);
+}
+
+.navigation ul li.active a .icon{
+	transform: translateY(-32px);
+}
+
+.navigation ul li a .text{
+	position: absolute;
+	color: var(--clr);
+	font-weight: 400;
+	font-size: 0.75em;
+	letter-spacing: 0.05em;
+	transition: 0.5s;
+	opacity: 0;
+	transform: translateY(40px);
+}
+
+.navigation ul li.active a .text{
+	opacity: 1;
+	transform: translateY(10px);
+}
+
+.indicator{
+	position: absolute;
+    bottom: 100%;   /* para que salga hacia arriba */
+    left: 50%;      /* siempre parte del centro */
+    transform: translateX(calc(-50% + var(--pos, 0%)));
+    width: 60px;
+    height: 60px;
+    background: #8FAFD9;
+    border-radius: 50%;
+    border: 6px solid #f8f7f7;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.indicator::before{
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: -22px;
+	width: 20px;
+	height: 20px;
+	background: transparent;
+	border-top-right-radius: 20px;
+	box-shadow: 1px -10px 0 0 #f8f7f7;
+}
+
+.indicator::after{
+	content: '';
+	position: absolute;
+	top: 50%;
+	right: -22px;
+	width: 20px;
+	height: 20px;
+	background: transparent;
+	border-top-left-radius: 20px;
+	box-shadow: -1px -10px 0 0 #f8f7f7;
+}
+
+.navigation ul li:nth-child(1).active ~ .indicator { --pos: 75%; }
+.navigation ul li:nth-child(2).active ~ .indicator { --pos: 105%; }
+.navigation ul li:nth-child(3).active ~ .indicator { --pos: 50%; }
+.navigation ul li:nth-child(4).active ~ .indicator { --pos: 150%; }
+
+
+
+/* ✅ Vista móvil: Navbar fija abajo */
+
+@media (min-width: 400px) and (max-width: 480px) {
+    .navigation {
+        width: 100%;
+        height: 60px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        border-radius: 0;
+    }
+
+    .navigation ul {
+        width: 100%;
+        justify-content: space-evenly;
+        padding: 0;
+    }
+
+    .navigation ul li {
+        flex: 1;   /* todos ocupan el mismo ancho */
+        height: 60px;
+    }
+
+    .indicator {
+        width: 60px;
+        height: 60px;
+        top: -35px;
+    }
+
+    /* Calculamos la posición izquierda con base en porcentaje */
+    .navigation ul li:nth-child(1).active ~ .indicator {
+        left: calc(6% * -1 + 10%);
+    }
+    .navigation ul li:nth-child(2).active ~ .indicator {
+        left: calc(14% * 1 + 10%);
+    }
+    .navigation ul li:nth-child(3).active ~ .indicator {
+        left: calc(17% * 2 + 10%);
+    }
+    .navigation ul li:nth-child(4).active ~ .indicator {
+        left: calc(18% * 3 + 9%) ;
+    }
+    .navigation ul li:nth-child(5).active ~ .indicator {
+        left: calc(19% * 4 + 7%) ;
+    }
+}
+
+@media (min-width: 300px) and (max-width: 400px) {
+    .navigation {
+        width: 100%;
+        height: 60px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        border-radius: 0;
+    }
+
+    .navigation ul {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0 5px;
+    }
+
+    .navigation ul li {
+        width: 20%;
+        height: 60px;
+    }
+
+    .indicator {
+        width: 60px;
+        height: 60px;
+        top: -35px;
+    }
+
+    /* Calculamos la posición izquierda con base en porcentaje */
+    .navigation ul li:nth-child(1).active ~ .indicator {
+        left: calc(8% * -1 + 10%);
+    }
+    .navigation ul li:nth-child(2).active ~ .indicator {
+        left: calc(12% * 1 + 10%);
+    }
+    .navigation ul li:nth-child(3).active ~ .indicator {
+        left: calc(16% * 2 + 10%);
+    }
+    .navigation ul li:nth-child(4).active ~ .indicator {
+        left: calc(17% * 3 + 9%) ;
+    }
+    .navigation ul li:nth-child(5).active ~ .indicator {
+        left: calc(18% * 4 + 7%) ;
+    }
+}
+
+
+/*Iconos de usuario*/
+
+.user-icon, .config-icon {
+    font-size: 30px;
+    color: #2e3033;
+    text-decoration: none;
+}
+.user-icon {
+    font-size: 38px;
+}
+
+.icon-header{ 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3rem;
+  position: absolute;  /* <- importante */
+    top: 5px;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+	color: #2e3033;
+    z-index: 10;
+    height: 60px; /* o el tamaño que ocupe tu header */
+
+}
+/*Contendor de recordatorios*/
+
+.time-cord
+{
+  background-color: #ffffff;
+    border: 2px solid #007bff73;
+    /* border-radius: 1rem; */
+    padding: 4rem 10rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #333;
+    width: 95%;
+    max-width: 600px;
+    min-height: 120px;
+    position: relative;
+    bottom: 8rem;
+    left: 8rem;
+}
+
+/* Título dentro del cuadro */
+.heaad{
+    display: initial;
+    align-items: center;
+    position: absolute;
+    bottom: 35rem;
+} 
+.title {
+  font-size: 17px;
+  margin-bottom: 1rem;
+  color: #007bff;
+}
+
+.txt {
+  font-size: 13px;
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+
+/*Botones*/
+
+.boton-cont {
+ display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    padding: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    right: 5rem;
+    top: 3rem;
+}
+
+.boton {
+  text-decoration: none;
+  background-color: #007bff;
+  color: white;
+  padding: 7px 10px;
+    border-radius: 2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    width: 100%;
+    text-align: center;
+    margin-right: 9rem;
+}
+
+.boton:hover {
+  background-color: #0056b3;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+
+@media (max-width:480px){
+	.container{
+		flex-direction: column;
+
+	}
+
+  .heaad{
+    display: initial;
+    align-items: center;
+    position: absolute;
+    bottom: 38rem;
+ } 
+
+
+}
+
+a[href="#"] {
+  text-decoration: none;
+  color: black;
+}
+
+/*User html*/
+.profile-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1000px;
+ margin: 87px auto;
+}
+
+.return-icon {
+    position: relative;
+    right: 2rem;
+    font-size: xx-large;
+    bottom: 10em;
+
+}
+.icons {
+position: relative;
+    left: 5rem;
+    bottom: 5rem;
+      }
+
+    .return-icon {
+      font-size: 2rem;
+      color: #333;
+    }
+
+    .profile-container {
+      text-align: center;
+    position: relative;
+    bottom: 2rem;
+      }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .upload-btn {
+      margin-top: 0.5rem;
+      padding: 0.5rem 1rem;
+      background-color: #9fb2e5;
+      border-radius: 15px;
+      color: #000;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .name-user {
+      font-size: 1.5rem;
+      color: #203f4b;
+      margin-top: 0.5rem;
+    }
+
+    .formulario {
+      width: 119%;
+      max-width: 800px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    bottom: 3rem;
+    }
+
+    .formulario p {
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: #333;
+    }
+
+    .formulario input,
+    .formulario select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+    }
+
+    .formulario button {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #203f4b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .formulario button:hover {
+      background-color: #2f5a68;
+    }
+
+    @media screen and (max-width: 500px) {
+      body {
+        padding: 1rem;
+      }
+      .formulario {
+        padding: 1.5rem;
+      }
+      .profile-pic {
+        width: 90px;
+        height: 90px;
+      }
+      .name-user {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+  .profile-page {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .formulario {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>User</title>
+</head>
+<body>
+  
+<div class="icons">
+    <a href="index.html">
+      <ion-icon class="return-icon" name="arrow-back-outline"></ion-icon>
+    </a>
+  </div>
+
+<div class="profile-page">
+
+  <div class="profile-container">
+    <img id="profileImage" src="/click-time/www/img/default-avatar.png" class="profile-pic" alt="Foto de perfil">
+    <div class="upload-btn" onclick="document.getElementById('fileInput').click()">Cambiar Foto</div>
+    <input type="file" id="fileInput" accept="image/*">
+    <h1 class="name-user">Bienvenido Usuario!</h1>
+  </div>
+
+  <div class="formulario">
+    <form id="form-receta">
+      <p>Nombre completo</p>
+      <input type="text" id="name" placeholder="Nombre completo" required />
+
+      <p>Correo electrónico</p>
+      <input type="email" id="correo" placeholder="Correo Electrónico" required />
+
+      <p>Número de celular</p>
+      <input type="tel" id="cellphone" placeholder="Teléfono celular" required />
+
+      <p>Cargo</p>
+      <select id="ocupation" required>
+        <option value="">Selecciona una opción</option>
+        <option value="director">Director</option>
+        <option value="junior">Junior</option>
+        <option value="gerente">Gerente</option>
+      </select>
+
+      <p>Departamento</p>
+      <select id="departmento" required>
+        <option value="">Selecciona una opción</option>
+        <option value="administracion">Administración</option>
+        <option value="tI">TI</option>
+        <option value="ventas">Ventas</option>
+      </select>
+
+      <p>Nueva contraseña</p>
+      <input type="password" id="password" placeholder="Nueva contraseña" required />
+
+      <button type="submit">Guardar</button>
+    </form>
+  </div>
+
+</div>
+
+
+        <script src="js/perfil.js"></script>
+      
+      <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+      <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+   
+
+
+    
+</body>
+</html>

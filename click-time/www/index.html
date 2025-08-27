@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+        <meta name="color-scheme" content="light dark">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="css/menu.css">
+        <link rel="stylesheet" href="css/index.css">
+        <link rel="stylesheet" href="css/style.css">
+
+
+        <title>Click-Time</title>
+    </head>
+    <body>
+      
+           <div class="icon-header">
+            <a href="user.html">
+               <ion-icon  class="user-icon"  name="person-circle"></ion-icon>
+           </a>
+           <a href="#">
+               <ion-icon class="config-icon"   name="settings-outline"></ion-icon>
+           </a>
+           </div> 
+
+         <div class="heaad">
+            <h1 class="title">Bienvenido Usuario!</h1>
+            <p class="txt">Pendientes del día</p>
+         </div>
+
+       <div class="time-cord" id="pendientesDelDia"> </div>
+
+            
+       </div>
+        
+       <div class="boton-cont">
+            <a href="#" class="boton">Reuniones</a>
+            <a href="#" class="boton">Proyectos</a>
+            <a href="#" class="boton">Prospectos</a>
+
+        </div>
+
+
+
+
+        <div class="navigation">
+            <ul>
+                <li class="list active">
+                    <a href="#">
+                        <span class="icon">
+                          <ion-icon name="home-outline"></ion-icon>
+                        </span>
+                        <span class="text">Inicio</span>
+                    </a>           
+                </li>
+
+                <li class="list">
+                    <a href="#">
+                        <span class="icon">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                        </span>
+                        <span class="text">Calendario</span>
+                    </a>           
+                </li>
+
+                <li class="list">
+                    <a href="#">
+                          <span class="icon">
+                            <ion-icon name="chatbubbles-outline"></ion-icon>
+                        </span>
+                        <span class="text">Mensajes</span>
+                    </a>           
+                </li>
+
+                <li class="list">
+                    <a href="#">
+                        <span class="icon">
+                            <ion-icon name="people-outline"></ion-icon>
+                        </span>
+                        <span class="text">Contactos</span>
+                    </a>           
+                </li>
+
+           <div class="indicator"></div>
+            </ul>
+        </div>
+
+          
+
+        <script> 
+            const list = document.querySelectorAll ('.list');
+            function activeLink (){
+                list.forEach((item) =>
+                item.classList.remove ('active'));
+                this.classList.add('active');
+            }
+            list.forEach((item) =>
+            item.addEventListener('click', activeLink));
+        </script>
+
+       
+        <script src="cordova.js"></script>
+        <script src="js/index.js"></script>
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+   
+    </body>
+</html>
